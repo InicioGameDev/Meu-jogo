@@ -1,0 +1,123 @@
+[gd_scene load_steps=2 format=3 uid="uid://h4x5y607w8wa"]
+
+[ext_resource type="Script" uid="uid://b83hs8bgwidot" path="res://scripts/UI/TalentUI.gd" id="1_0x1y2"]
+
+[node name="Talent" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_0x1y2")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.1, 0.1, 0.2, 1)
+
+[node name="TopBar" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 80.0
+
+[node name="BackButton" type="Button" parent="TopBar"]
+layout_mode = 2
+text = "← Back"
+
+[node name="TalentTitle" type="Label" parent="TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "TALENT TREE"
+horizontal_alignment = 1
+
+[node name="PlayerInfo" type="VBoxContainer" parent="TopBar"]
+layout_mode = 2
+
+[node name="PlayerLevel" type="Label" parent="TopBar/PlayerInfo"]
+layout_mode = 2
+text = "Lv.1"
+horizontal_alignment = 1
+
+[node name="TalentPoints" type="Label" parent="TopBar/PlayerInfo"]
+layout_mode = 2
+text = "Points: 0"
+horizontal_alignment = 1
+
+[node name="MainArea" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 80.0
+
+[node name="TalentTree" type="VBoxContainer" parent="MainArea"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Row1" type="HBoxContainer" parent="MainArea/TalentTree"]
+layout_mode = 2
+
+[node name="DefenseTalent" type="Button" parent="MainArea/TalentTree/Row1"]
+layout_mode = 2
+custom_minimum_size = Vector2(100, 100)
+text = "🛡
+Defense
++5"
+
+[node name="HealthTalent" type="Button" parent="MainArea/TalentTree/Row1"]
+layout_mode = 2
+custom_minimum_size = Vector2(100, 100)
+text = "❤
+Health
++20"
+
+[node name="StrengthTalent" type="Button" parent="MainArea/TalentTree/Row1"]
+layout_mode = 2
+custom_minimum_size = Vector2(100, 100)
+text = "💪
+Strength
++10"
+
+[node name="Row2" type="HBoxContainer" parent="MainArea/TalentTree"]
+layout_mode = 2
+
+[node name="ChickenTalent" type="Button" parent="MainArea/TalentTree/Row2"]
+layout_mode = 2
+custom_minimum_size = Vector2(100, 100)
+text = "🐔
+Chicken
++1"
+
+[node name="LegionTalent" type="Button" parent="MainArea/TalentTree/Row2"]
+layout_mode = 2
+custom_minimum_size = Vector2(100, 100)
+text = "👥
+Legion
++3"
+
+[node name="Row3" type="HBoxContainer" parent="MainArea/TalentTree"]
+layout_mode = 2
+
+[node name="SpeedTalent" type="Button" parent="MainArea/TalentTree/Row3"]
+layout_mode = 2
+custom_minimum_size = Vector2(100, 100)
+text = "⚡
+Speed
++2"
+
+[node name="LuckTalent" type="Button" parent="MainArea/TalentTree/Row3"]
+layout_mode = 2
+custom_minimum_size = Vector2(100, 100)
+text = "🍀
+Luck
++1"
+
+[node name="MagicTalent" type="Button" parent="MainArea/TalentTree/Row3"]
+layout_mode = 2
+custom_minimum_size = Vector2(100, 100)
+text = "✨
+Magic
++3"

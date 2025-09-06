@@ -1,0 +1,66 @@
+[gd_scene load_steps=3 format=3 uid="uid://dax8y706w5v4u"]
+
+[ext_resource type="Script" uid="uid://banb0m22rha2f" path="res://scripts/UI/HeroCard.gd" id="1_0x1y2"]
+
+[sub_resource type="Theme" id="Theme_1x2y3"]
+default_font_size = 14
+
+[node name="HeroCard" type="Button"]
+custom_minimum_size = Vector2(120, 150)
+layout_mode = 0
+theme = SubResource("Theme_1x2y3")
+script = ExtResource("1_0x1y2")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+
+[node name="HeroSprite" type="ColorRect" parent="VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(100, 80)
+color = Color(0.8, 0.8, 0.8, 1)
+
+[node name="HeroName" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "Knight"
+horizontal_alignment = 1
+
+[node name="HeroLevel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "Lv.1"
+horizontal_alignment = 1
+
+[node name="HeroStats" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="AttackLabel" type="Label" parent="VBoxContainer/HeroStats"]
+layout_mode = 2
+text = "⚔10"
+size_flags_horizontal = 3
+
+[node name="DefenseLabel" type="Label" parent="VBoxContainer/HeroStats"]
+layout_mode = 2
+text = "🛡5"
+size_flags_horizontal = 3
+
+[node name="SelectionIndicator" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 1, 0, 0.3)
+
+[node name="MergeIndicator" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(1, 1, 0, 0.3)

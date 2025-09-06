@@ -1,0 +1,169 @@
+[gd_scene load_steps=3 format=3 uid="uid://b8x7y2k3m4n5o"]
+
+[ext_resource type="Script" uid="uid://d38x7wus3qrd8" path="res://scripts/Main.gd" id="1_0x8y9"]
+[ext_resource type="Script" uid="uid://wmtn8ybvtlbh" path="res://scripts/UI/Dashboard.gd" id="2_1x2y3"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0x8y9")
+
+[node name="Dashboard" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_1x2y3")
+
+[node name="Background" type="ColorRect" parent="Dashboard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.2, 0.6, 0.3, 1)
+
+[node name="TopBar" type="HBoxContainer" parent="Dashboard"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 100.0
+grow_horizontal = 2
+
+[node name="PlayerInfo" type="VBoxContainer" parent="Dashboard/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Avatar" type="TextureRect" parent="Dashboard/TopBar/PlayerInfo"]
+texture_filter = 1
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+
+[node name="PlayerName" type="Label" parent="Dashboard/TopBar/PlayerInfo"]
+layout_mode = 2
+text = "Unusual"
+horizontal_alignment = 1
+
+[node name="PlayerLevel" type="Label" parent="Dashboard/TopBar/PlayerInfo"]
+layout_mode = 2
+text = "LV.1"
+horizontal_alignment = 1
+
+[node name="XPBar" type="ProgressBar" parent="Dashboard/TopBar/PlayerInfo"]
+layout_mode = 2
+value = 25.0
+
+[node name="Spacer" type="Control" parent="Dashboard/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Resources" type="VBoxContainer" parent="Dashboard/TopBar"]
+layout_mode = 2
+
+[node name="Energy" type="HBoxContainer" parent="Dashboard/TopBar/Resources"]
+layout_mode = 2
+
+[node name="EnergyIcon" type="Label" parent="Dashboard/TopBar/Resources/Energy"]
+layout_mode = 2
+text = "⚡"
+
+[node name="EnergyLabel" type="Label" parent="Dashboard/TopBar/Resources/Energy"]
+layout_mode = 2
+text = "115/120"
+
+[node name="EnergyTimer" type="Label" parent="Dashboard/TopBar/Resources/Energy"]
+layout_mode = 2
+text = "04:38"
+
+[node name="Gems" type="HBoxContainer" parent="Dashboard/TopBar/Resources"]
+layout_mode = 2
+
+[node name="GemsIcon" type="Label" parent="Dashboard/TopBar/Resources/Gems"]
+layout_mode = 2
+text = "💎"
+
+[node name="GemsLabel" type="Label" parent="Dashboard/TopBar/Resources/Gems"]
+layout_mode = 2
+text = "470"
+
+[node name="Gold" type="HBoxContainer" parent="Dashboard/TopBar/Resources"]
+layout_mode = 2
+
+[node name="GoldIcon" type="Label" parent="Dashboard/TopBar/Resources/Gold"]
+layout_mode = 2
+text = "💰"
+
+[node name="GoldLabel" type="Label" parent="Dashboard/TopBar/Resources/Gold"]
+layout_mode = 2
+text = "1050"
+
+[node name="MainArea" type="VBoxContainer" parent="Dashboard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 100.0
+offset_bottom = -100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HeroesArea" type="ScrollContainer" parent="Dashboard/MainArea"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HeroesGrid" type="GridContainer" parent="Dashboard/MainArea/HeroesArea"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+columns = 3
+
+[node name="BattleArea" type="VBoxContainer" parent="Dashboard/MainArea"]
+layout_mode = 2
+
+[node name="StageInfo" type="HBoxContainer" parent="Dashboard/MainArea/BattleArea"]
+layout_mode = 2
+
+[node name="StageLabel" type="Label" parent="Dashboard/MainArea/BattleArea/StageInfo"]
+layout_mode = 2
+text = "Stage: 3-1"
+
+[node name="BattleButton" type="Button" parent="Dashboard/MainArea/BattleArea"]
+layout_mode = 2
+text = "Start Battle"
+
+[node name="BottomBar" type="HBoxContainer" parent="Dashboard"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -100.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ShopButton" type="Button" parent="Dashboard/BottomBar"]
+layout_mode = 2
+text = "Shop"
+
+[node name="InventoryButton" type="Button" parent="Dashboard/BottomBar"]
+layout_mode = 2
+text = "Inventory"
+
+[node name="UpgradeButton" type="Button" parent="Dashboard/BottomBar"]
+layout_mode = 2
+text = "Upgrade"
+
+[node name="HomeButton" type="Button" parent="Dashboard/BottomBar"]
+layout_mode = 2
+text = "Home"
+
+[node name="TalentButton" type="Button" parent="Dashboard/BottomBar"]
+layout_mode = 2
+text = "Talent"

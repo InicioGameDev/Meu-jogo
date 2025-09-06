@@ -1,0 +1,106 @@
+[gd_scene load_steps=2 format=3 uid="uid://g3x4y506w7v8"]
+
+[ext_resource type="Script" uid="uid://dctumxmuwwj4q" path="res://scripts/UI/InventoryUI.gd" id="1_0x1y2"]
+
+[node name="Inventory" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_0x1y2")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.3, 0.2, 0.4, 1)
+
+[node name="TopBar" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 80.0
+
+[node name="BackButton" type="Button" parent="TopBar"]
+layout_mode = 2
+text = "← Back"
+
+[node name="InventoryTitle" type="Label" parent="TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "INVENTORY"
+horizontal_alignment = 1
+
+[node name="SortButton" type="Button" parent="TopBar"]
+layout_mode = 2
+text = "Sort"
+
+[node name="MainArea" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 80.0
+offset_bottom = -100.0
+
+[node name="FilterTabs" type="HBoxContainer" parent="MainArea"]
+layout_mode = 2
+
+[node name="AllTab" type="Button" parent="MainArea/FilterTabs"]
+layout_mode = 2
+text = "All"
+toggle_mode = true
+button_pressed = true
+
+[node name="CommonTab" type="Button" parent="MainArea/FilterTabs"]
+layout_mode = 2
+text = "Common"
+
+[node name="RareTab" type="Button" parent="MainArea/FilterTabs"]
+layout_mode = 2
+text = "Rare"
+
+[node name="EpicTab" type="Button" parent="MainArea/FilterTabs"]
+layout_mode = 2
+text = "Epic"
+
+[node name="LegendaryTab" type="Button" parent="MainArea/FilterTabs"]
+layout_mode = 2
+text = "Legendary"
+
+[node name="HeroesGrid" type="ScrollContainer" parent="MainArea"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="GridContainer" type="GridContainer" parent="MainArea/HeroesGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+columns = 4
+
+[node name="BottomBar" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -100.0
+
+[node name="MergeButton" type="Button" parent="BottomBar"]
+layout_mode = 2
+text = "Merge Selected"
+disabled = true
+
+[node name="Spacer" type="Control" parent="BottomBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="UpgradeButton" type="Button" parent="BottomBar"]
+layout_mode = 2
+text = "Upgrade Selected"
+disabled = true
+
+[node name="SelectedCount" type="Label" parent="BottomBar"]
+layout_mode = 2
+text = "Selected: 0"
